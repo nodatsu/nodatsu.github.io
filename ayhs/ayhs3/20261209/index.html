@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なんでも、AIと作る — 東北TECH道場</title>
+<style>
+  :root{--bg:#16181b;--card:#212429;--line:#33373d;--fg:#e8eaed;--muted:#9aa0a6;
+        --blue:#4285F4;--red:#EA4335;--yellow:#F9AB00;--green:#34A853}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.7;font-size:16px;
+       font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+  .wrap{max-width:680px;margin:0 auto;padding:22px 18px 70px}
+  .dots{display:flex;gap:7px;margin-bottom:10px}
+  .dots i{width:10px;height:10px;border-radius:50%;display:block}
+  .brand{font-size:12px;color:var(--muted);margin:0}
+  h1{font-size:23px;line-height:1.35;margin:5px 0 6px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 22px}
+
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px 18px;margin:0 0 14px}
+  .step>.n{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .step>.n b{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+  .step>.n span{font-size:19px;font-weight:700}
+  .step.stop>.n b{background:var(--red)}
+  .step p{margin:0 0 8px}
+  .step p:last-child{margin-bottom:0}
+  ul{padding-left:20px;margin:0 0 8px}
+  li{margin-bottom:6px}
+  .muted{color:var(--muted);font-size:13.5px}
+
+  .files{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0 10px;
+         background:#1b1e22;border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+  .files code{justify-self:start}
+
+  .ai{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .ai a{flex:1;min-width:120px;text-decoration:none;background:#2a2e34;border:1px solid var(--line);
+       border-radius:8px;padding:10px 12px;color:var(--fg);font-size:14px;text-align:center}
+  .ai a:hover{border-color:var(--blue);color:var(--blue)}
+  .ai a small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+  .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+       background:#1b1e22;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:0 0 9px}
+  .row .lbl{flex:1}
+  .row small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+  button{flex:none;background:var(--blue);color:#fff;border:0;border-radius:7px;
+         padding:8px 15px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  button:hover{opacity:.88} button.done{background:var(--green)}
+
+  code{background:#0e1013;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  a.cta{display:inline-block;background:#2a2e34;color:var(--fg);text-decoration:none;
+        border:1px solid var(--line);border-radius:8px;padding:11px 22px;font-size:15px;margin:4px 0}
+  .big{font-size:18px;font-weight:700;margin:0 0 10px}
+  footer{margin:42px 0 0;padding-top:16px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="dots"><i style="background:#4285F4"></i><i style="background:#EA4335"></i>
+    <i style="background:#F9AB00"></i><i style="background:#34A853"></i></div>
+  <p class="brand">Google Developer Group ／ 東北TECH道場</p>
+  <h1>なんでも、AIと作る</h1>
+  <p class="lead">今日は自由制作です。雛形はありません。<br>
+    うまくいかなくて大丈夫。失敗と混乱を楽しむ回です。</p>
+
+  <div class="step">
+    <div class="n"><b>1</b><span>ひらく</span></div>
+    <p><a class="cta" href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js Web Editor をひらく</a></p>
+    <ul>
+      <li>教わったアカウントで<b>ログイン</b></li>
+      <li><b>自分の番号</b>のスケッチをひらく</li>
+      <li>ほかの人のスケッチは、見るだけ</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="n"><b>2</b><span>3つのファイル</span></div>
+    <div class="files">
+      <code>index.html</code><span>部品表（何を読みこむか）</span>
+      <code>style.css</code><span>見た目</span>
+      <code>sketch.js</code><span>動き</span>
+    </div>
+    <ul>
+      <li>今日は<b>3つとも書きかえてOK</b></li>
+      <li>AIが返してきたファイルは、<b>返ってきたものを全部</b>貼る</li>
+      <li>貼ったら ▶</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="n"><b>3</b><span>AIと相談する</span></div>
+    <div class="ai">
+      <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini<small>13歳以上</small></a>
+      <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT<small>13歳以上／18歳未満は保護者の同意</small></a>
+    </div>
+    <div class="row"><span class="lbl">作りたいものがある<small>「〔　〕のプログラムを p5.js 用に作ってください。」</small></span>
+      <button data-copy="〔ここに作りたいものを書く〕のプログラムを p5.js 用に作ってください。">コピー</button></div>
+    <div class="row"><span class="lbl">決まらない<small>「p5.js で何か作りたいです。おもしろいものを3つ提案してください。」</small></span>
+      <button data-copy="p5.js で何か作りたいです。何を作ればいいか分かりません。おもしろいものを3つ提案してください。">コピー</button></div>
+    <p class="muted">あとは自由です。言い方も、作るものも、自分で決めてください。</p>
+  </div>
+
+  <div class="step stop">
+    <div class="n"><b>!</b><span>止まったら</span></div>
+    <p class="big">そのまま、AIに言う。</p>
+    <div class="row"><span class="lbl">赤い文字が出た<small>赤い文字を、そのまま貼って送る</small></span>
+      <button data-copy="次のエラーが出ました。&#10;&#10;">コピー</button></div>
+    <div class="row"><span class="lbl">何も出ない<small>「何も表示されません。」</small></span>
+      <button data-copy="実行しても何も表示されません。">コピー</button></div>
+    <div class="row"><span class="lbl">思ったのと違う<small>見えているものを、そのまま言葉にする</small></span>
+      <button data-copy="今の画面はこうなっています：">コピー</button></div>
+    <div class="row"><span class="lbl">こわれて戻れない<small>「さっきの状態に戻してください。」</small></span>
+      <button data-copy="さっきの状態に戻してください。">コピー</button></div>
+    <ul style="margin-top:12px">
+      <li>手が止まったら、<b>ほかの人の画面を見に行ってOK</b></li>
+      <li>自分のが消えたら、だれかのスケッチを複製して始めればOK</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="n"><b>4</b><span>さいごに</span></div>
+    <ul>
+      <li><b>いちばんひどかった失敗</b>を、おぼえておいてください</li>
+      <li>さいごに何人かに話してもらいます</li>
+    </ul>
+  </div>
+
+  <footer>
+    東北TECH道場 むつ・下北・青森道場（Google Developer Group）<br>
+    月に1回あつまって、AIでものづくりをしています。
+  </footer>
+
+</div>
+
+<script>
+function flash(btn) {
+  const before = btn.textContent;
+  btn.textContent = 'コピーしました';
+  btn.classList.add('done');
+  setTimeout(function () { btn.textContent = before; btn.classList.remove('done'); }, 1500);
+}
+function manual(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); flash(btn); }
+  catch (e) { btn.textContent = 'コピーできません'; }
+  document.body.removeChild(ta);
+}
+document.querySelectorAll('button[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const text = btn.dataset.copy;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn); })
+        .catch(function () { manual(text, btn); });
+    } else { manual(text, btn); }
+  });
+});
+</script>
+</body>
+</html>
